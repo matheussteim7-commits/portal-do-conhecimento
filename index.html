@@ -1,0 +1,386 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portal do Conhecimento</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f4f6fb;
+  color: #17243a;
+}
+
+header {
+  background: #10243a;
+  color: white;
+  padding: 22px 8%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.logo {
+  font-size: 23px;
+  font-weight: bold;
+}
+
+.logo span {
+  color: #60a5fa;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  margin-left: 20px;
+}
+
+.hero {
+  background: linear-gradient(135deg,#10243a,#245da5);
+  color: white;
+  text-align: center;
+  padding: 75px 20px;
+}
+
+.hero h1 {
+  font-size: 40px;
+  margin-bottom: 15px;
+}
+
+.hero p {
+  color: #dbeafe;
+  margin-bottom: 30px;
+  font-size: 17px;
+}
+
+.search {
+  max-width: 650px;
+  margin: auto;
+  display: flex;
+  background: white;
+  padding: 6px;
+  border-radius: 12px;
+}
+
+.search input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  padding: 15px;
+  font-size: 16px;
+}
+
+.search button {
+  background: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 14px 22px;
+  cursor: pointer;
+}
+
+main {
+  max-width: 1100px;
+  margin: auto;
+  padding: 45px 20px;
+}
+
+h2 {
+  margin-bottom: 10px;
+}
+
+.subtitle {
+  color: #64748b;
+  margin-bottom: 25px;
+}
+
+.categories {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 30px;
+}
+
+.categories button {
+  padding: 11px 17px;
+  border: 1px solid #d8e0ec;
+  border-radius: 25px;
+  background: white;
+  cursor: pointer;
+}
+
+.categories button.active {
+  background: #dbeafe;
+  color: #1d4ed8;
+  border-color: #93c5fd;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(230px,1fr));
+  gap: 20px;
+}
+
+.card {
+  background: white;
+  padding: 23px;
+  border-radius: 14px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 5px 15px #00000008;
+}
+
+.card .emoji {
+  font-size: 32px;
+  margin-bottom: 15px;
+}
+
+.card h3 {
+  margin-bottom: 10px;
+}
+
+.card p {
+  color: #64748b;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.card a {
+  display: inline-block;
+  margin-top: 16px;
+  color: #2563eb;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.result {
+  background: #eaf2ff;
+  padding: 18px;
+  border-radius: 12px;
+  margin-bottom: 25px;
+  display: none;
+  line-height: 1.6;
+}
+
+.empty {
+  display: none;
+  padding: 25px;
+  background: white;
+  border-radius: 12px;
+  color: #64748b;
+}
+
+footer {
+  background: #10243a;
+  color: white;
+  text-align: center;
+  padding: 28px 15px;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+@media(max-width:600px) {
+  header {
+    justify-content: center;
+  }
+
+  nav a {
+    margin: 0 7px;
+  }
+
+  .hero h1 {
+    font-size: 30px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">Portal do <span>Conhecimento</span></div>
+
+  <nav>
+    <a href="#inicio">Início</a>
+    <a href="#categorias">Categorias</a>
+    <a href="#produtos">Produtos</a>
+  </nav>
+</header>
+
+<section class="hero" id="inicio">
+  <h1>O conhecimento abre portas!</h1>
+
+  <p>Descubra novos assuntos, aprenda e encontre conteúdos para evoluir.</p>
+
+  <div class="search">
+    <input id="pesquisa" type="text"
+    placeholder="O que você deseja aprender?">
+
+    <button onclick="pesquisar()">Pesquisar</button>
+  </div>
+</section>
+
+<main>
+
+<section id="categorias">
+  <h2>Explore nossos conhecimentos</h2>
+  <p class="subtitle">Escolha uma categoria ou pesquise um assunto.</p>
+
+  <div class="categories">
+    <button class="active" onclick="filtrar('todos',this)">Todos</button>
+    <button onclick="filtrar('marketing',this)">Marketing digital</button>
+    <button onclick="filtrar('financas',this)">Finanças</button>
+    <button onclick="filtrar('tecnologia',this)">Tecnologia</button>
+    <button onclick="filtrar('desenvolvimento',this)">Desenvolvimento pessoal</button>
+  </div>
+
+  <div class="result" id="resultado"></div>
+
+  <div class="grid" id="grade">
+
+    <article class="card" data-cat="marketing"
+    data-title="marketing digital vendas afiliados divulgação internet">
+      <div class="emoji">📈</div>
+      <h3>Marketing Digital</h3>
+      <p>Descubra como funciona o mercado digital, estratégias de divulgação e vendas pela internet.</p>
+    </article>
+
+    <article class="card" data-cat="financas"
+    data-title="finanças dinheiro orçamento economia investimentos">
+      <div class="emoji">💰</div>
+      <h3>Educação Financeira</h3>
+      <p>Aprenda conceitos sobre organização financeira, orçamento, economia e planejamento.</p>
+    </article>
+
+    <article class="card" data-cat="tecnologia"
+    data-title="tecnologia informática computador internet inteligência artificial">
+      <div class="emoji">💻</div>
+      <h3>Tecnologia</h3>
+      <p>Conheça ferramentas digitais, informática, inteligência artificial e novidades tecnológicas.</p>
+    </article>
+
+    <article class="card" data-cat="desenvolvimento"
+    data-title="desenvolvimento pessoal produtividade hábitos estudos organização">
+      <div class="emoji">🚀</div>
+      <h3>Desenvolvimento Pessoal</h3>
+      <p>Explore conteúdos sobre produtividade, organização, estudos e desenvolvimento de habilidades.</p>
+    </article>
+
+  </div>
+
+  <div class="empty" id="vazio">
+    Não encontramos esse assunto. Tente pesquisar outras palavras.
+  </div>
+</section>
+
+<section id="produtos" style="margin-top:55px">
+  <h2>Materiais recomendados</h2>
+  <p class="subtitle">Em breve, nossos e-books e cursos estarão disponíveis aqui.</p>
+
+  <div class="grid">
+    <article class="card">
+      <div class="emoji">📚</div>
+      <h3>Área de e-books</h3>
+      <p>Materiais digitais para aprender novos conhecimentos.</p>
+    </article>
+
+    <article class="card">
+      <div class="emoji">🎓</div>
+      <h3>Área de cursos</h3>
+      <p>Cursos e treinamentos para desenvolver novas habilidades.</p>
+    </article>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <strong>Portal do Conhecimento</strong>
+  <p>Conhecimento para descobrir novas possibilidades.</p>
+  <p>© 2026 Portal do Conhecimento.</p>
+  <p>Alguns links poderão ser links de afiliados, identificados de forma transparente.</p>
+</footer>
+
+<script>
+const descricoes = {
+  marketing: "Marketing digital envolve estratégias para divulgar produtos, serviços e conteúdos pela internet.",
+  financas: "Educação financeira ajuda a compreender receitas, despesas, orçamento e planejamento.",
+  tecnologia: "Tecnologia reúne ferramentas, sistemas e conhecimentos que facilitam atividades do dia a dia.",
+  desenvolvimento: "Desenvolvimento pessoal envolve hábitos, organização, aprendizagem e crescimento."
+};
+
+let categoriaAtual = "todos";
+
+function mostrarResultados() {
+  const termo = document.getElementById("pesquisa").value.toLowerCase().trim();
+  const cards = document.querySelectorAll(".card[data-cat]");
+  const resultado = document.getElementById("resultado");
+  const vazio = document.getElementById("vazio");
+
+  let encontrados = 0;
+  let categorias = [];
+
+  cards.forEach(card => {
+    const texto = (card.dataset.title + " " + card.innerText).toLowerCase();
+
+    const correspondeTexto = !termo || texto.includes(termo);
+    const correspondeCategoria = categoriaAtual === "todos" || card.dataset.cat === categoriaAtual;
+
+    const mostrar = correspondeTexto && correspondeCategoria;
+
+    card.style.display = mostrar ? "" : "none";
+
+    if (mostrar) {
+      encontrados++;
+      categorias.push(card.dataset.cat);
+    }
+  });
+
+  if (termo && encontrados > 0) {
+    const categoria = categorias[0];
+    resultado.innerHTML = "<h3>Sobre o assunto pesquisado</h3><p>" + descricoes[categoria] + "</p>";
+    resultado.style.display = "block";
+  } else {
+    resultado.style.display = "none";
+  }
+
+  vazio.style.display = encontrados === 0 ? "block" : "none";
+}
+
+function pesquisar() {
+  categoriaAtual = "todos";
+  document.querySelectorAll(".categories button").forEach(b => b.classList.remove("active"));
+  document.querySelector(".categories button").classList.add("active");
+  mostrarResultados();
+  document.getElementById("categorias").scrollIntoView({behavior:"smooth"});
+}
+
+function filtrar(categoria, botao) {
+  categoriaAtual = categoria;
+
+  document.querySelectorAll(".categories button").forEach(b => b.classList.remove("active"));
+  botao.classList.add("active");
+
+  document.getElementById("pesquisa").value = "";
+  mostrarResultados();
+}
+
+document.getElementById("pesquisa").addEventListener("input", mostrarResultados);
+
+document.getElementById("pesquisa").addEventListener("keydown", function(event) {
+  if (event.key === "Enter") pesquisar();
+});
+</script>
+
+</body>
+</html>
